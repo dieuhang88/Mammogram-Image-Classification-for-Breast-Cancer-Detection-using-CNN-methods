@@ -3,6 +3,7 @@
 This repository contains a deep learning project focused on the multi-class classification of mammogram images to detect breast cancer. The project explores two distinct approaches using the Mammographic Image Analysis Society (MIAS) dataset: a custom Convolutional Neural Network (CNN) from scratch and a more advanced transfer learning approach with feature fusion.
 
 📂 Dataset
+
 The project utilizes the MIAS dataset, a well-known resource for mammography research.
 - Total Images: 322
 - Image Format: 1024 x 1024 pixels, grayscale. Each image is centered in the image matrix.
@@ -14,6 +15,7 @@ Normal (NORM), Benign (B), Malignant (M)
    - X, Y, RADIUS: Coordinates and size of the abnormality's bounding circle, used for extracting the Region of Interest (ROI).
 
 🛠️ Methodology and Workflow
+
 The project follows a standard deep learning workflow, as depicted in the diagram. 
 ![alt text](image.png). 
 
@@ -24,13 +26,13 @@ The project follows a standard deep learning workflow, as depicted in the diagra
 
 - Image Processing:
 
-ROI Extraction: The code uses the provided X, Y, and RADIUS coordinates to crop the Region of Interest (ROI) for images with abnormalities, helping the model focus on the relevant area. For images without specified abnormalities, the entire image is used.
+- ROI Extraction: The code uses the provided X, Y, and RADIUS coordinates to crop the Region of Interest (ROI) for images with abnormalities, helping the model focus on the relevant area. For images without specified abnormalities, the entire image is used.
 
-Resizing: All images are resized to 224x224 pixels to fit model input requirements.
+- Resizing: All images are resized to 224x224 pixels to fit model input requirements.
 
-Data Augmentation: To combat the small dataset size and class imbalance, various augmentation techniques are applied to the training set images with abnormalities (Benign and Malignant) to create more training examples. These include rotations, affine transformations, and brightness adjustments.
+- Data Augmentation: To combat the small dataset size and class imbalance, various augmentation techniques are applied to the training set images with abnormalities (Benign and Malignant) to create more training examples. These include rotations, affine transformations, and brightness adjustments.
 
-Class Imbalance Handling: Class weights are calculated and used during training to give more importance to the less frequent Benign and Malignant classes, improving their detection.
+- Class Imbalance Handling: Class weights are calculated and used during training to give more importance to the less frequent Benign and Malignant classes, improving their detection.
 
 # Approach 1: Custom CNN from Scratch
 This approach builds a simple, custom CNN model tailored for the task.
