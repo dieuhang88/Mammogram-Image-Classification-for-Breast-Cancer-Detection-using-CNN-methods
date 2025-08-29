@@ -37,48 +37,48 @@ The project follows a standard deep learning workflow, as depicted in the diagra
 # Approach 1: Custom CNN from Scratch
 This approach builds a simple, custom CNN model tailored for the task.
 
-Model Architecture
+### Model Architecture
 The custom CNN is a sequential model consisting of:
 
-Three convolutional blocks, each with a Conv2D layer, ReLU activation, and a MaxPooling2D layer.
+- Three convolutional blocks, each with a Conv2D layer, ReLU activation, and a MaxPooling2D layer.
 
-A Flatten layer to convert the feature maps into a 1D vector.
+- A Flatten layer to convert the feature maps into a 1D vector.
 
-Two fully connected Dense layers with ReLU activation and Dropout for regularization.
+- Two fully connected Dense layers with ReLU activation and Dropout for regularization.
 
-A final Dense layer with softmax activation for the three output classes.
+- A final Dense layer with softmax activation for the three output classes.
 
-Training and Evaluation
-Optimizer: Adam
+### Training and Evaluation
+- Optimizer: Adam
 
-Loss Function: categorical_crossentropy
+- Loss Function: categorical_crossentropy
 
-Epochs: 20
+- Epochs: 20
 
-Evaluation: The model's performance is evaluated using accuracy, a classification report, and a confusion matrix on the validation set.
+- Evaluation: The model's performance is evaluated using accuracy, a classification report, and a confusion matrix on the validation set.
 
 # Approach 2: Transfer Learning with Feature Fusion 
 This more advanced approach uses pre-trained models to overcome the limitations of a small dataset. The idea comes from the paper https://link.springer.com/article/10.1007/s44196-024-00593-7
 
-Model Architecture
+### Model Architecture
 This approach leverages the power of pre-trained models and a feature fusion strategy.
 
-Image Preprocessing: Images are preprocessed with Contrast-Limited Adaptive Histogram Equalization (CLAHE) to enhance contrast. The grayscale images are then converted to a 3-channel format by repeating the single channel.
+- Image Preprocessing: Images are preprocessed with Contrast-Limited Adaptive Histogram Equalization (CLAHE) to enhance contrast. The grayscale images are then converted to a 3-channel format by repeating the single channel.
 
-Feature Extraction: The convolutional bases of four state-of-the-art models are used as feature extractors. The models, pre-trained on the ImageNet dataset, are: VGG16, VGG19, ResNet50, DenseNet121
+- Feature Extraction: The convolutional bases of four state-of-the-art models are used as feature extractors. The models, pre-trained on the ImageNet dataset, are: VGG16, VGG19, ResNet50, DenseNet121
 
-Feature Fusion: The high-level features extracted from each of the four models are concatenated into a single, comprehensive feature vector.
+- Feature Fusion: The high-level features extracted from each of the four models are concatenated into a single, comprehensive feature vector.
 
-Fusion Model: A small, custom classification model is built on top of the fused features. This model includes a dense layer, BatchNormalization, and Dropout before the final classification layer.
+- Fusion Model: A small, custom classification model is built on top of the fused features. This model includes a dense layer, BatchNormalization, and Dropout before the final classification layer.
 
-Training and Evaluation
-Optimizer: Adam with a low learning rate (0.0001) to prevent drastic changes to the pre-trained features.
+### Training and Evaluation
+- Optimizer: Adam with a low learning rate (0.0001) to prevent drastic changes to the pre-trained features.
 
-Loss Function: categorical_crossentropy
+- Loss Function: categorical_crossentropy
 
-Epochs: 20, with Early Stopping to prevent overfitting.
+- Epochs: 20, with Early Stopping to prevent overfitting.
 
-Evaluation: In addition to accuracy and a classification report, the model is also evaluated using a ROC-AUC score, which is a more robust metric for multi-class imbalanced classification.
+- Evaluation: In addition to accuracy and a classification report, the model is also evaluated using a ROC-AUC score, which is a more robust metric for multi-class imbalanced classification.
 
-📈 Results and Conclusion
+### Results and Conclusion
 While the custom CNN provides a solid baseline, it may suffer from overfitting due to the small dataset size. The transfer learning with feature fusion approach is expected to yield superior performance because it leverages knowledge learned from vast datasets, allowing the model to generalize better. This technique is a powerful solution for medical imaging tasks where data is often scarce. The detailed evaluation metrics for both approaches, including confusion matrices and accuracy/loss curves, help to fully understand the strengths and weaknesses of each methodology.
